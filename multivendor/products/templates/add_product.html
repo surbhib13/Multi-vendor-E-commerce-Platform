@@ -1,0 +1,13 @@
+{% extends 'index.html' %}
+
+{% block title %}Add/Edit Product{% endblock %}
+
+{% block content %}
+<h3>{% if product %}Edit{% else %}Add{% endif %} Product</h3>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">{% if product %}Update{% else %}Add{% endif %}</button>
+</form>
+{% endblock %}

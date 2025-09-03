@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+{% load cart_extras %} 
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Checkout</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product_id, quantity in cart.items %}
+        {% with products|get_item:product_id as product %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ quantity }}</td>
+            <td>${{ product.price }}</td>
+            <td>${{ product.price|mul:quantity }}</td>
+        </tr>
+        {% endwith %}
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>Total: ${{ total }}</h4>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success">Place Order</button>
+</form>
+{% endblock %}
